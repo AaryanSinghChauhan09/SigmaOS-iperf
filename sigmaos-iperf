@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# sigmaos-iperf — iperf3 network bandwidth test helper for SigmaOS.
+# Start a server or run a client test against a host.
+# Inspired by iperf3(1), netperf, and GNOME Connections-style tests.
+#
+# Commands:
+#   sigmaos-iperf server [PORT]         Run iperf3 server (default 5201)
+#   sigmaos-iperf client HOST [PORT]    Bandwidth test to HOST
+#   sigmaos-iperf udp HOST [SECONDS]    UDP test (default 10s)
+#   sigmaos-iperf reverse HOST          Reverse-direction test
+#   -h, --help                          Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 iperf3 missing.
+
+set -u
+PROG="sigmaos-iperf"
+IPERF3="${SIGMAOS_IPERF3:-iperf3}"
+PORT="${SIGMAOS_IPERF_PORT:-5201}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  server [PORT]         iperf3 server
+  client HOST [PORT]    TCP bandwidth test
+  udp HOST [SECONDS]    UDP test
+  reverse HOST [PORT]   Reverse-direction test
+  -h, --help            Show this help
+EOF
+}
+
+have() {
+    command -v "$IPERF3" >/dev/null 2>&1 || {
+        echo "$PROG: iperf3 not installed (sudo pacman -S iperf3)" >&2; return 2; }
+}
+
+cmd_server() { have || return 2; exec "$IPERF3" -s -p "${1:-$PORT}"; }
+cmd_client() {
+    have || return 2
+    local h="${1:-}" p="${2:-$PORT}"
+    [[ -n "$h" ]] || { echo "Usage: $PROG client HOST [PORT]" >&2; return 1; }
+    "$IPERF3" -c "$h" -p "$p"
+}
+cmd_udp() {
+    have || return 2
+    local h="${1:-}" s="${2:-10}"
+    [[ -n "$h" ]] || { echo "Usage: $PROG udp HOST [SECONDS]" >&2; return 1; }
+    "$IPERF3" -c "$h" -u -b 0 -t "$s"
+}
+cmd_reverse() {
+    have || return 2
+    local h="${1:-}" p="${2:-$PORT}"
+    [[ -n "$h" ]] || { echo "Usage: $PROG reverse HOST [PORT]" >&2; return 1; }
+    "$IPERF3" -c "$h" -p "$p" -R
+}
+
+case "${1:-}" in
+    server)  shift; cmd_server "$@" ;;
+    client)  shift; cmd_client "$@" ;;
+    udp)     shift; cmd_udp "$@" ;;
+    reverse) shift; cmd_reverse "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")      usage >&2; exit 1 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
