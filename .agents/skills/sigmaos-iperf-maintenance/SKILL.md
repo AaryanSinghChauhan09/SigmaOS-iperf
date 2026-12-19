@@ -1,6 +1,6 @@
 ---
 name: sigmaos-iperf-maintenance
-description: Maintain SigmaOS-iperf (sigmaos): iperf3 bandwidth test helper — server/client/udp/reverse.
+description: "Maintain SigmaOS-iperf (sigmaos): iperf3 bandwidth test helper — server/client/udp/reverse."
 ---
 
 # SigmaOS-iperf Maintenance & Parity Skill
