@@ -4,7 +4,7 @@ iperf3 bandwidth test helper — server/client/udp/reverse.
 
 ## Overview
 
-`SigmaOS-iperf` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-iperf` — iperf3 bandwidth test helper — server/client/udp/reverse. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
