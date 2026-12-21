@@ -1,12 +1,8 @@
 # Changelog
 
-All notable changes to `SigmaOS-iperf` are documented in this file.
+## Unreleased
 
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
+### Changed
 
-## [Unreleased]
-
-### Added
-
-- Initial SigmaOS component implementation: iperf3 bandwidth test helper — server/client/udp/reverse.
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `0433249`)
+- Initial component: SigmaOS-iperf (2026-12-06, `22676f2`)
