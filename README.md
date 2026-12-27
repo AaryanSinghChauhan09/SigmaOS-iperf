@@ -2,8 +2,8 @@
 
 - **Description:** iperf3 bandwidth test helper — server/client/udp/reverse.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-iperf`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-iperf`
 - **Tests:** `tests/` present
 - **Provides:** `network-benchmark`
 
@@ -26,10 +26,6 @@ bash -n clean; live-verified where backend present
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-iperf --help
 ```
 
@@ -41,7 +37,8 @@ bash -n clean; live-verified where backend present
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-iperf
+./sigmaos-iperf
 ```
 
 ## Agent notes
