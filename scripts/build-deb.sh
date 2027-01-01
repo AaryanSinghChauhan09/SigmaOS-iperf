@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: iperf3 bandwidth test helper — server/client/udp/reverse
- iperf3 bandwidth test helper — server/client/udp/reverse
+ SigmaOS component: iperf3 bandwidth test helper — server/client/udp/reverse
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
